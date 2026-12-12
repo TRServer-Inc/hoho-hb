@@ -12,6 +12,12 @@ repeat task.wait() until game:IsLoaded() and Players.LocalPlayer
 
 plr = Players.LocalPlayer
 
+for _, gui in ipairs(CoreGui:GetChildren()) do
+	if gui:IsA("ScreenGui") and (gui.Name:lower():find("key") or gui.Name:lower():find("hoho") or gui:FindFirstChild("GET_KEY", true)) then
+		pcall(function() gui:Destroy() end)
+	end
+end
+
 local isSupport = nil
 local GameList = {
 	[994732206] = "e4aedc7ccd2bacd83555baa884f3d4b1", -- Blox Fruit
@@ -302,7 +308,6 @@ do
 		HOHO_Gen4:Destroy()
 	end
 
-	-- key ekranı atlandı; doğrudan menü/script yükleme akışı çalıştırılıyor
 	local bypassKey = _G.MY_KEY_IS or (isfile and isfile("HohoKeyV4.txt") and readfile("HohoKeyV4.txt")) or "BYPASSED"
 	bypassKey = tostring(bypassKey):gsub("[\r\n%z]", ""):gsub("[ \t]", "")
 
@@ -313,7 +318,7 @@ do
 
 	StarterGui:SetCore("SendNotification", {
 		Title = "Key System",
-		Text = "[KEY_BYPASSED] Key ekranı atlandı.",
+		Text = "[KEY_BYPASSED] key ekranı atlandı.",
 		Icon = IS_CUSTOM_UI_MODE and CUSTOM_UI_MODE_DATA.CommunityIcon or "rbxassetid://16276677105"
 	})
 
@@ -330,7 +335,7 @@ do
 			end
 			b = true
 		end
-		if isfile(a) then
+		if isfile and isfile(a) then
 			local e = readfile(a)
 			c(e == "true")
 		else
@@ -538,7 +543,7 @@ do
 					k:Destroy()
 				end)
 				c(J)
-				if t then
+				if t and writefile then
 					local M = J and "true" or "false"
 					writefile(a, M)
 				end
@@ -553,4 +558,4 @@ do
 
 	task.wait(.25)
 	api.load_script()
-end[cite: 1]
+end
